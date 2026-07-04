@@ -1,0 +1,8 @@
+aiogram==3.13.1
+sqlalchemy==2.0.30
+asyncpg
+python-dotenv
+apscheduler
+fastapi
+uvicorn
+python-multipart
