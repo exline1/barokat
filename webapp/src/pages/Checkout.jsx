@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import axios from 'axios';
+import { 
+  Phone, 
+  MapPin, 
+  MessageSquare, 
+  CreditCard, 
+  ArrowLeft, 
+  AlertTriangle,
+  Loader2
+} from 'lucide-react';
+import apiClient from '../api/client';
 
 const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData }) => {
   const [phone, setPhone] = useState('');
@@ -45,7 +54,7 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
     }));
 
     try {
-      const response = await axios.post('/api/orders', {
+      const response = await apiClient.post('/api/orders', {
         items,
         phone,
         address,
@@ -72,7 +81,7 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
   return (
     <div style={{ padding: '16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-        <h2 style={{ fontSize: '22px' }}>✍ Buyurtmani rasmiylashtirish</h2>
+        <h2 style={{ fontSize: '20px', color: 'var(--color-primary)' }}>✍ Rasmiylashtirish</h2>
         <button 
           onClick={() => setScreen('cart')} 
           style={{ 
@@ -81,31 +90,39 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
             color: 'var(--color-primary)', 
             fontWeight: '600', 
             fontSize: '13px', 
-            cursor: 'pointer' 
+            cursor: 'pointer',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
           }}
         >
-          ↩ Savatga qaytish
+          <ArrowLeft size={16} /> Savatga qaytish
         </button>
       </div>
 
       {error && (
         <div style={{ 
-          backgroundColor: 'rgba(169, 50, 38, 0.1)', 
-          color: 'var(--color-red)', 
+          backgroundColor: 'rgba(192, 57, 43, 0.1)', 
+          color: 'var(--color-danger)', 
           padding: '12px', 
           borderRadius: 'var(--radius-sm)', 
           fontSize: '13px', 
-          fontWeight: '550',
+          fontWeight: '555',
           marginBottom: '16px',
-          border: '1px solid rgba(169, 50, 38, 0.2)'
+          border: '1px solid rgba(192, 57, 43, 0.2)',
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px'
         }}>
-          ⚠️ {error}
+          <AlertTriangle size={18} /> {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit}>
         <div className="form-group">
-          <label className="form-label">📞 Telefon raqamingiz:</label>
+          <label className="form-label">
+            <Phone size={16} className="text-gold" /> Telefon raqamingiz:
+          </label>
           <input 
             type="tel" 
             placeholder="+998 90 123 45 67" 
@@ -119,7 +136,9 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
 
         <div className="form-group">
           <label className="form-label" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span>📍 Yetkazib berish manzili:</span>
+            <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <MapPin size={16} style={{ color: 'var(--color-primary-light)' }} /> Yetkazib berish manzili:
+            </span>
             <button 
               type="button" 
               onClick={detectLocation}
@@ -135,7 +154,7 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
                 gap: '2px'
               }}
             >
-              📍 Geolokatsiya
+              <MapPin size={12} /> Geolokatsiya
             </button>
           </label>
           <textarea 
@@ -151,7 +170,9 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
         </div>
 
         <div className="form-group">
-          <label className="form-label">📝 Buyurtmaga izoh (ixtiyoriy):</label>
+          <label className="form-label">
+            <MessageSquare size={16} style={{ color: 'var(--color-primary-light)' }} /> Buyurtmaga izoh (ixtiyoriy):
+          </label>
           <textarea 
             rows="2" 
             placeholder="Masalan: Podyezd kodi 15, eshik oldida kuting..." 
@@ -163,9 +184,11 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
           />
         </div>
 
-        <div className="card" style={{ padding: '12px 16px', marginBottom: '20px', borderLeft: '4px solid var(--color-gold)' }}>
-          <div style={{ fontWeight: '700', fontSize: '14px', marginBottom: '4px' }}>💳 To'lov usuli:</div>
-          <div style={{ fontSize: '13px', color: 'var(--text-main)', fontWeight: '500' }}>
+        <div className="glass-card" style={{ padding: '12px 16px', marginBottom: '20px', borderLeft: '4px solid var(--color-accent)' }}>
+          <div style={{ fontWeight: '700', fontSize: '14px', marginBottom: '4px', display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--color-text-primary)' }}>
+            <CreditCard size={16} className="text-gold" /> To'lov usuli:
+          </div>
+          <div style={{ fontSize: '13px', color: 'var(--color-text-secondary)', fontWeight: '500' }}>
             Karta orqali o'tkazma (Click/Payme to'lov cheki bilan)
           </div>
         </div>
@@ -175,7 +198,13 @@ const Checkout = ({ cart, cartTotal, setScreen, setOrderId, clearCart, initData 
           className={`btn btn-primary ${loading ? 'btn-disabled' : ''}`}
           disabled={loading}
         >
-          {loading ? "Buyurtma yuborilmoqda..." : "Buyurtma berish ➔"}
+          {loading ? (
+            <>
+              <Loader2 size={16} className="loader-spinner" /> Buyurtma yuborilmoqda...
+            </>
+          ) : (
+            "Buyurtma berish ➔"
+          )}
         </button>
       </form>
     </div>

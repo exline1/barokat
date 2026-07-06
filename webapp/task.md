@@ -1,0 +1,27 @@
+# Barokat Web App Tasks
+
+- [x] Install dependencies (`lucide-react`)
+- [x] Establish environment config & API client
+  - [x] Create `webapp/.env`
+  - [x] Create `src/api/client.js`
+- [x] Create common systems and constants
+  - [x] Implement `src/hooks/useTelegramUser.js`
+  - [x] Implement `src/context/ThemeContext.jsx`
+  - [x] Implement `src/constants/foodImages.js`
+  - [x] Register `ThemeProvider` in `src/main.jsx`
+- [x] Apply design system & styling rules
+  - [x] Modify `src/index.css` (variables, themes, glass-card, Uzbek patterns)
+- [x] Redesign client screens with Lucide icons & premium styling
+  - [x] Redesign `src/pages/Home.jsx`
+  - [x] Redesign `src/pages/Category.jsx`
+  - [x] Redesign `src/pages/Cart.jsx`
+  - [x] Redesign `src/pages/Checkout.jsx`
+  - [x] Redesign `src/pages/Payment.jsx`
+  - [x] Redesign `src/pages/OrderStatus.jsx`
+- [x] Secure & Redesign administrative panel
+  - [x] Redesign `src/pages/AdminPanel.jsx`
+- [x] Integrate routing logic & bottom bar in main view
+  - [x] Redesign `src/App.jsx`
+- [x] Verification
+  - [x] Run build test (`npm run build`)
+  - [x] Verify functionality via simulated client and admin in browser

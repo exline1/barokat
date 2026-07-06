@@ -1,6 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import axios from 'axios';
 import WebApp from '@twa-dev/sdk';
+import { 
+  Home as HomeIcon, 
+  ShoppingCart, 
+  ClipboardList, 
+  UtensilsCrossed, 
+  ShieldAlert, 
+  Loader2,
+  Sun, 
+  Moon
+} from 'lucide-react';
+
+// Import Context & Hook
+import { useTheme } from './context/ThemeContext';
+import { useTelegramUser } from './hooks/useTelegramUser';
+import apiClient from './api/client';
 
 // Import Pages
 import Home from './pages/Home';
@@ -11,8 +25,15 @@ import Payment from './pages/Payment';
 import OrderStatus from './pages/OrderStatus';
 import AdminPanel from './pages/AdminPanel';
 
-// Configure Axios
-axios.defaults.baseURL = 'http://localhost:8000';
+// Theme Toggle sub-component
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button onClick={toggleTheme} className="theme-toggle" aria-label="Mavzuni o'zgartirish">
+      {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+    </button>
+  );
+}
 
 const App = () => {
   // Navigation screen state: home | category | cart | checkout | payment | status | admin
@@ -36,8 +57,6 @@ const App = () => {
   // Browser vs Telegram mock states
   const tg = window.Telegram?.WebApp || WebApp;
   const isInsideTelegram = !!window.Telegram?.WebApp?.initData;
-  
-  const [devUserType, setDevUserType] = useState('admin'); // 'client' or 'admin'
   const [initData, setInitData] = useState('');
 
   // 1. Initialize Telegram WebApp or local developer session
@@ -49,10 +68,10 @@ const App = () => {
     if (isInsideTelegram) {
       queryStr = tg.initData;
     } else {
-      // Mock session for desktop browser testing
-      const mockUserId = devUserType === 'admin' ? 7715140982 : 987654321;
-      const mockUserName = devUserType === 'admin' ? 'barokat_admin' : 'mijoz_barokat';
-      const mockFullName = devUserType === 'admin' ? 'Aliyor Admin' : 'Hasan Mijoz';
+      const devType = localStorage.getItem('dev_user_type') || 'admin';
+      const mockUserId = devType === 'admin' ? 7715140982 : 987654321;
+      const mockUserName = devType === 'admin' ? 'barokat_admin' : 'mijoz_barokat';
+      const mockFullName = devType === 'admin' ? 'Aliyor Admin' : 'Hasan Mijoz';
       
       const mockUser = {
         id: mockUserId,
@@ -64,7 +83,32 @@ const App = () => {
       queryStr = `query_id=AAH_mock&user=${encodeURIComponent(JSON.stringify(mockUser))}&auth_date=1625000000&hash=mock_hash`;
     }
     setInitData(queryStr);
-  }, [isInsideTelegram, devUserType]);
+  }, [isInsideTelegram]);
+
+  // Dev mode change listener
+  useEffect(() => {
+    if (isInsideTelegram) return;
+    const updateMockData = () => {
+      const devType = localStorage.getItem('dev_user_type') || 'admin';
+      const mockUserId = devType === 'admin' ? 7715140982 : 987654321;
+      const mockUserName = devType === 'admin' ? 'barokat_admin' : 'mijoz_barokat';
+      const mockFullName = devType === 'admin' ? 'Aliyor Admin' : 'Hasan Mijoz';
+      
+      const mockUser = {
+        id: mockUserId,
+        first_name: mockFullName,
+        username: mockUserName,
+        language_code: 'uz'
+      };
+      const queryStr = `query_id=AAH_mock&user=${encodeURIComponent(JSON.stringify(mockUser))}&auth_date=1625000000&hash=mock_hash`;
+      setInitData(queryStr);
+    };
+    window.addEventListener('devUserChanged', updateMockData);
+    return () => window.removeEventListener('devUserChanged', updateMockData);
+  }, [isInsideTelegram]);
+
+  // Hook-based user role detection
+  const { isAdmin: hookIsAdmin } = useTelegramUser();
 
   // 2. Fetch menu details and check administrative privileges
   useEffect(() => {
@@ -74,25 +118,24 @@ const App = () => {
       setLoading(true);
       try {
         // Fetch Categories
-        const catRes = await axios.get('/api/menu/categories');
+        const catRes = await apiClient.get('/api/menu/categories');
         setCategories(catRes.data);
         if (catRes.data.length > 0 && !selectedCategoryId) {
           setSelectedCategoryId(catRes.data[0].id);
         }
 
         // Fetch Products
-        const prodRes = await axios.get('/api/menu/products');
+        const prodRes = await apiClient.get('/api/menu/products');
         setProducts(prodRes.data);
 
-        // Check if user is an admin by probing the admin orders endpoint
+        // Double check admin role via endpoint authorization
         try {
-          await axios.get('/api/admin/orders', {
+          await apiClient.get('/api/admin/orders', {
             headers: { 'X-Telegram-Init-Data': initData }
           });
           setIsAdmin(true);
         } catch {
           setIsAdmin(false);
-          // If they were on the admin screen but are no longer admin, redirect home
           if (screen === 'admin') setScreen('home');
         }
       } catch (err) {
@@ -104,6 +147,24 @@ const App = () => {
 
     loadAppData();
   }, [initData]);
+
+  // Sync role hook changes to state
+  useEffect(() => {
+    setIsAdmin(hookIsAdmin);
+  }, [hookIsAdmin]);
+
+  // 3. Routing Guard
+  useEffect(() => {
+    if (!loading) {
+      if (isAdmin) {
+        setScreen('admin');
+      } else {
+        if (screen === 'admin') {
+          setScreen('home');
+        }
+      }
+    }
+  }, [isAdmin, loading]);
 
   // Cart operations
   const addToCart = (product) => {
@@ -136,13 +197,18 @@ const App = () => {
   const cartTotal = cart.reduce((sum, item) => sum + item.product.price * item.qty, 0);
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
 
+  const handleDevToggle = (type) => {
+    localStorage.setItem('dev_user_type', type);
+    window.dispatchEvent(new Event('devUserChanged'));
+  };
+
   // Render the current screen
   const renderScreen = () => {
     if (loading) {
       return (
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '60vh', flexDirection: 'column' }}>
-          <div style={{ fontSize: '40px', animation: 'spin 2s linear infinite' }}>🍛</div>
-          <p style={{ marginTop: '12px', color: 'var(--text-muted)', fontWeight: '550' }}>
+          <Loader2 size={48} className="loader-spinner" />
+          <p style={{ marginTop: '16px', color: 'var(--color-text-secondary)', fontWeight: '550', fontSize: '14px' }}>
             Barokat dasturxoni yuklanmoqda...
           </p>
         </div>
@@ -212,7 +278,7 @@ const App = () => {
         return isAdmin ? (
           <AdminPanel initData={initData} />
         ) : (
-          <div style={{ padding: '20px', textAlign: 'center' }}>Ruxsat berilmagan!</div>
+          <div style={{ padding: '40px 16px', textAlign: 'center' }}>Ruxsat berilmagan!</div>
         );
       default:
         return <Home categories={categories} onSelectCategory={setSelectedCategoryId} setScreen={setScreen} />;
@@ -224,30 +290,30 @@ const App = () => {
       {/* Dev Mode Banner toolbar (only outside Telegram) */}
       {!isInsideTelegram && (
         <div style={{ 
-          backgroundColor: '#2D3748', 
+          backgroundColor: '#1E293B', 
           color: '#fff', 
           padding: '8px 12px', 
           fontSize: '12px', 
           display: 'flex', 
           justifyContent: 'space-between', 
           alignItems: 'center',
-          borderBottom: '2px solid var(--color-gold)'
+          borderBottom: '2px solid var(--color-accent)'
         }}>
           <div>⚙️ <strong>DEV TOOLBAR:</strong> Browser rejim</div>
           <div style={{ display: 'flex', gap: '6px' }}>
             <button 
-              onClick={() => setDevUserType('client')} 
+              onClick={() => handleDevToggle('client')} 
               style={{
-                backgroundColor: devUserType === 'client' ? 'var(--color-primary)' : '#4A5568',
+                backgroundColor: !isAdmin ? 'var(--color-primary)' : '#475569',
                 color: '#fff', border: 'none', padding: '3px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '10px'
               }}
             >
               Mijoz
             </button>
             <button 
-              onClick={() => setDevUserType('admin')} 
+              onClick={() => handleDevToggle('admin')} 
               style={{
-                backgroundColor: devUserType === 'admin' ? 'var(--color-primary)' : '#4A5568',
+                backgroundColor: isAdmin ? 'var(--color-primary)' : '#475569',
                 color: '#fff', border: 'none', padding: '3px 8px', borderRadius: '4px', cursor: 'pointer', fontSize: '10px'
               }}
             >
@@ -263,27 +329,34 @@ const App = () => {
       {/* Sticky Header */}
       <header className="app-header">
         <div className="header-brand">
-          <div style={{ fontSize: '24px' }}>🍛</div>
+          <UtensilsCrossed size={22} className="text-gold" />
           <div className="header-title">Barokat</div>
         </div>
         
-        {isAdmin && screen !== 'admin' && (
-          <button 
-            onClick={() => setScreen('admin')}
-            style={{
-              backgroundColor: 'rgba(0, 107, 118, 0.1)',
-              border: '1px solid var(--color-primary)',
-              color: 'var(--color-primary)',
-              padding: '6px 12px',
-              borderRadius: '20px',
-              fontSize: '11px',
-              fontWeight: '600',
-              cursor: 'pointer'
-            }}
-          >
-            🛡 Admin
-          </button>
-        )}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <ThemeToggle />
+          
+          {isAdmin && screen !== 'admin' && (
+            <button 
+              onClick={() => setScreen('admin')}
+              style={{
+                backgroundColor: 'rgba(27, 107, 90, 0.1)',
+                border: '1px solid var(--color-primary)',
+                color: 'var(--color-primary)',
+                padding: '6px 12px',
+                borderRadius: '20px',
+                fontSize: '11px',
+                fontWeight: '600',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px'
+              }}
+            >
+              <ShieldAlert size={12} /> Admin
+            </button>
+          )}
+        </div>
       </header>
 
       {/* Main Screen Content */}
@@ -292,22 +365,44 @@ const App = () => {
       </main>
 
       {/* Bottom Navigation Navbar */}
-      {screen !== 'checkout' && screen !== 'payment' && (
+      {!isAdmin && screen !== 'checkout' && screen !== 'payment' && (
         <nav className="bottom-nav">
-          <button className={`nav-item ${screen === 'home' || screen === 'category' ? 'active' : ''}`} onClick={() => setScreen('home')}>
-            <span className="nav-icon">🏡</span>
+          <button 
+            className={`nav-item ${screen === 'home' ? 'active' : ''}`} 
+            onClick={() => setScreen('home')}
+          >
+            <span className="nav-icon"><HomeIcon size={20} /></span>
+            <span>Bosh sahifa</span>
+          </button>
+          
+          <button 
+            className={`nav-item ${screen === 'category' ? 'active' : ''}`} 
+            onClick={() => {
+              if (categories.length > 0) {
+                setSelectedCategoryId(categories[0].id);
+              }
+              setScreen('category');
+            }}
+          >
+            <span className="nav-icon"><UtensilsCrossed size={20} /></span>
             <span>Menyu</span>
           </button>
           
-          <button className={`nav-item ${screen === 'cart' ? 'active' : ''}`} onClick={() => setScreen('cart')}>
-            <span className="nav-icon">🛒</span>
+          <button 
+            className={`nav-item ${screen === 'cart' ? 'active' : ''}`} 
+            onClick={() => setScreen('cart')}
+          >
+            <span className="nav-icon"><ShoppingCart size={20} /></span>
             <span>Savat</span>
             {cartCount > 0 && <span className="badge">{cartCount}</span>}
           </button>
           
-          <button className={`nav-item ${screen === 'status' ? 'active' : ''}`} onClick={() => setScreen('status')}>
-            <span className="nav-icon">🚗</span>
-            <span>Buyurtmalarim</span>
+          <button 
+            className={`nav-item ${screen === 'status' ? 'active' : ''}`} 
+            onClick={() => setScreen('status')}
+          >
+            <span className="nav-icon"><ClipboardList size={20} /></span>
+            <span>Buyurtmalar</span>
           </button>
         </nav>
       )}

@@ -1,17 +1,68 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;550;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap');
 
+/* KUNDUZGI REJIM */
+:root[data-theme="light"] {
+  /* Asosiy ranglar */
+  --color-primary: #1B6B5A;        /* Chuqur yashil-firuza (o'zbek milliy) */
+  --color-primary-light: #2A9278;
+  --color-accent: #C9952A;         /* Oltin sariq */
+  --color-accent-light: #E8B84B;
+  --color-danger: #C0392B;         /* Anor qizil */
+  
+  /* Fon */
+  --color-bg: #F5EFE0;             /* Krem-oq (qog'oz rangi) */
+  --color-bg-secondary: #EDE4D0;
+  --color-surface: rgba(255, 255, 255, 0.65);  /* Glassmorphism uchun */
+  --color-surface-hover: rgba(255, 255, 255, 0.80);
+  
+  /* Matn */
+  --color-text-primary: #1A1A2E;
+  --color-text-secondary: #4A4A6A;
+  --color-text-muted: #8A8AAA;
+  
+  /* Glassmorphism */
+  --glass-blur: blur(12px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.4);
+  --glass-shadow: 0 4px 24px rgba(27, 107, 90, 0.10);
+  
+  --pattern-opacity: 0.04;
+  --border-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='12' viewBox='0 0 30 12'%3E%3Cpath d='M0 6 L15 0 L30 6 L15 12 Z M15 3 L20 6 L15 9 L10 6 Z' fill='%23C9952A'/%3E%3Ccircle cx='15' cy='6' r='2' fill='%231B6B5A'/%3E%3C/svg%3E");
+  --pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg stroke='%231B6B5A' stroke-width='0.8' stroke-opacity='0.05' fill='none'%3E%3Cpath d='M50 0 C60 25, 75 40, 100 50 C75 60, 60 75, 50 100 C40 75, 25 60, 0 50 C25 40, 40 25, 50 0 Z'/%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3Cpath d='M50 35 C55 45, 65 50, 50 65 C35 50, 45 45, 50 35 Z' fill='%231B6B5A' fill-opacity='0.02'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* TUNGI REJIM */
+:root[data-theme="dark"] {
+  --color-primary: #2EC4A0;
+  --color-primary-light: #3DD9B3;
+  --color-accent: #F0C060;
+  --color-accent-light: #F5D080;
+  --color-danger: #E05545;
+  
+  --color-bg: #0F1923;             /* Chuqur ko'k-qora */
+  --color-bg-secondary: #162030;
+  --color-surface: rgba(22, 32, 48, 0.7);
+  --color-surface-hover: rgba(22, 32, 48, 0.85);
+  
+  --color-text-primary: #F0EFE8;
+  --color-text-secondary: #A8A8C0;
+  --color-text-muted: #606080;
+  
+  --glass-blur: blur(16px);
+  --glass-border: 1px solid rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.30);
+  
+  --pattern-opacity: 0.03;
+  --border-pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='12' viewBox='0 0 30 12'%3E%3Cpath d='M0 6 L15 0 L30 6 L15 12 Z M15 3 L20 6 L15 9 L10 6 Z' fill='%23F0C060'/%3E%3Ccircle cx='15' cy='6' r='2' fill='%232EC4A0'/%3E%3C/svg%3E");
+  --pattern-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg stroke='%232EC4A0' stroke-width='0.8' stroke-opacity='0.04' fill='none'%3E%3Cpath d='M50 0 C60 25, 75 40, 100 50 C75 60, 60 75, 50 100 C40 75, 25 60, 0 50 C25 40, 40 25, 50 0 Z'/%3E%3Ccircle cx='50' cy='50' r='10'/%3E%3Cpath d='M50 35 C55 45, 65 50, 50 65 C35 50, 45 45, 50 35 Z' fill='%232EC4A0' fill-opacity='0.02'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* FALLBACK DEFAULTS */
 :root {
-  --bg-primary: #FAF7F0;
-  --bg-secondary: #FFFFFF;
-  --color-primary: #006B76;
-  --color-primary-light: #008D9B;
-  --color-accent: #C5A880; /* Elegant soft gold */
-  --color-gold: #D4AF37; /* Vibrant gold */
-  --color-red: #A93226; /* Pomegranate red */
-  --color-success: #27AE60;
-  --text-main: #2C3E50;
-  --text-muted: #7F8C8D;
-  --border-color: #EADFC9; /* Sand border */
+  --bg-primary: var(--color-bg);
+  --bg-secondary: var(--color-bg-secondary);
+  --text-main: var(--color-text-primary);
+  --text-muted: var(--color-text-muted);
+  --border-color: var(--glass-border);
   --radius-sm: 8px;
   --radius-md: 16px;
   --radius-lg: 24px;
@@ -28,24 +79,22 @@
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-main);
+  background-color: var(--color-bg);
+  background-image: var(--pattern-svg);
+  background-repeat: repeat;
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   line-height: 1.5;
   overflow-x: hidden;
-  padding-bottom: 80px; /* Space for the bottom navbar */
+  padding-bottom: 80px; /* Space for bottom navbar */
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 /* Elegant gold/turquoise ornament banner */
 .national-ornament {
-  height: 6px;
-  background: repeating-linear-gradient(
-    45deg,
-    var(--color-primary),
-    var(--color-primary) 10px,
-    var(--color-accent) 10px,
-    var(--color-accent) 20px
-  );
+  height: 12px;
+  background-image: var(--border-pattern-svg);
+  background-repeat: repeat-x;
   width: 100%;
 }
 
@@ -55,7 +104,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--bg-primary);
+  background-color: transparent;
   position: relative;
 }
 
@@ -67,22 +116,29 @@ h1, h2, h3 {
 }
 
 .text-gold {
-  color: var(--color-gold);
+  color: var(--color-accent);
 }
 
 .text-red {
-  color: var(--color-red);
+  color: var(--color-danger);
 }
 
-/* Cards */
-.card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+/* Glassmorphism Cards */
+.card, .glass-card {
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
   border-radius: var(--radius-md);
   padding: 16px;
   margin-bottom: 16px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
   transition: var(--transition);
+  color: var(--color-text-primary);
+}
+
+.card:hover, .glass-card:hover {
+  background: var(--color-surface-hover);
 }
 
 .card:active {
@@ -94,14 +150,21 @@ h1, h2, h3 {
   display: flex;
   gap: 16px;
   align-items: center;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  box-shadow: var(--glass-shadow);
   border-radius: var(--radius-md);
   padding: 12px;
   margin-bottom: 12px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  transition: var(--transition);
+}
+
+.menu-card:hover {
+  background: var(--color-surface-hover);
 }
 
 .menu-card-img {
@@ -124,13 +187,13 @@ h1, h2, h3 {
   font-family: var(--font-sans);
   font-weight: 600;
   font-size: 16px;
-  color: var(--text-main);
+  color: var(--color-text-primary);
   line-height: 1.2;
 }
 
 .menu-card-desc {
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--color-text-secondary);
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -149,6 +212,7 @@ h1, h2, h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 12px 24px;
   font-size: 15px;
   font-weight: 600;
@@ -163,7 +227,7 @@ h1, h2, h3 {
 .btn-primary {
   background-color: var(--color-primary);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(0, 107, 118, 0.2);
+  box-shadow: 0 4px 12px rgba(27, 107, 90, 0.2);
 }
 
 .btn-primary:active {
@@ -183,8 +247,9 @@ h1, h2, h3 {
 }
 
 .btn-disabled {
-  background-color: #E2E8F0;
-  color: #94A3B8;
+  background-color: var(--color-text-muted);
+  opacity: 0.35;
+  color: var(--color-text-primary);
   cursor: not-allowed;
 }
 
@@ -202,7 +267,7 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 2px 6px rgba(0, 107, 118, 0.25);
+  box-shadow: 0 2px 6px rgba(27, 107, 90, 0.25);
   transition: var(--transition);
 }
 
@@ -229,9 +294,10 @@ h1, h2, h3 {
   border-radius: 20px;
   font-size: 14px;
   font-weight: 550;
-  background-color: #fff;
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
+  background-color: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-border);
+  color: var(--color-text-primary);
   cursor: pointer;
   transition: var(--transition);
 }
@@ -244,15 +310,18 @@ h1, h2, h3 {
 
 /* Header bar */
 .app-header {
-  background-color: var(--bg-secondary);
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: var(--glass-border);
   padding: 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-color);
   position: sticky;
   top: 0;
   z-index: 100;
+  color: var(--color-text-primary);
 }
 
 .header-brand {
@@ -265,12 +334,32 @@ h1, h2, h3 {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  border: 2px solid var(--color-gold);
+  border: 2px solid var(--color-accent);
 }
 
 .header-title {
   font-size: 20px;
   font-family: var(--font-serif);
+  color: var(--color-primary);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 50%;
+  transition: var(--transition);
+  background-color: rgba(27, 107, 90, 0.06);
+}
+
+.theme-toggle:hover {
+  background-color: rgba(27, 107, 90, 0.12);
 }
 
 /* Navigation bottom bar */
@@ -282,20 +371,22 @@ h1, h2, h3 {
   width: 100%;
   max-width: 600px;
   height: 64px;
-  background-color: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  background: var(--color-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-top: var(--glass-border);
   display: flex;
   justify-content: space-around;
   align-items: center;
   z-index: 100;
-  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: var(--glass-shadow);
 }
 
 .nav-item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: var(--text-muted);
+  color: var(--color-text-secondary);
   text-decoration: none;
   font-size: 11px;
   font-weight: 500;
@@ -313,13 +404,16 @@ h1, h2, h3 {
 .nav-icon {
   font-size: 20px;
   margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .badge {
   position: absolute;
   top: -6px;
   right: -10px;
-  background-color: var(--color-red);
+  background-color: var(--color-danger);
   color: #fff;
   font-size: 10px;
   font-weight: 700;
@@ -342,14 +436,20 @@ h1, h2, h3 {
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-primary);
+  border: 1px solid var(--glass-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 16px;
   font-weight: 600;
   cursor: pointer;
+  transition: var(--transition);
+}
+
+.qty-btn:hover {
+  background-color: var(--color-surface-hover);
 }
 
 /* Form Styles */
@@ -358,19 +458,22 @@ h1, h2, h3 {
 }
 
 .form-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 6px;
   font-size: 13px;
   font-weight: 600;
   margin-bottom: 6px;
-  color: var(--text-main);
+  color: var(--color-text-primary);
 }
 
 .form-input {
   width: 100%;
   padding: 12px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background-color: var(--bg-primary);
+  border: var(--glass-border);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: 14px;
   outline: none;
@@ -379,7 +482,7 @@ h1, h2, h3 {
 
 .form-input:focus {
   border-color: var(--color-primary);
-  background-color: #fff;
+  background-color: var(--color-surface-hover);
 }
 
 /* Visual Stepper */
@@ -393,11 +496,11 @@ h1, h2, h3 {
 .stepper::before {
   content: '';
   position: absolute;
-  top: 15px;
+  top: 16px;
   left: 20px;
   right: 20px;
   height: 2px;
-  background-color: var(--border-color);
+  background-color: var(--color-bg-secondary);
   z-index: 1;
 }
 
@@ -414,25 +517,24 @@ h1, h2, h3 {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background-color: #E2E8F0;
+  background-color: var(--color-bg-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
-  font-weight: 700;
-  color: #64748B;
-  border: 2px solid #fff;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  border: 2px solid var(--color-bg);
   transition: var(--transition);
 }
 
 .step.active .step-circle {
   background-color: var(--color-primary);
   color: #fff;
-  box-shadow: 0 0 10px rgba(0, 107, 118, 0.4);
+  box-shadow: 0 0 10px rgba(27, 107, 90, 0.4);
 }
 
 .step.completed .step-circle {
-  background-color: var(--color-success);
+  background-color: var(--color-primary-light);
   color: #fff;
 }
 
@@ -441,7 +543,7 @@ h1, h2, h3 {
   font-weight: 600;
   margin-top: 6px;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--color-text-muted);
 }
 
 .step.active .step-label {
@@ -451,38 +553,57 @@ h1, h2, h3 {
 
 /* Receipt Upload Box */
 .receipt-upload {
-  border: 2px dashed var(--border-color);
+  border: 2px dashed var(--color-accent);
   border-radius: var(--radius-md);
   padding: 24px;
   text-align: center;
   cursor: pointer;
-  background-color: var(--bg-primary);
+  background-color: var(--color-surface);
   transition: var(--transition);
 }
 
 .receipt-upload:hover {
   border-color: var(--color-primary);
+  background-color: var(--color-surface-hover);
 }
 
 /* Tab bar for Admin Panel */
 .admin-tabs {
   display: flex;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: var(--glass-border);
   margin-bottom: 16px;
+  gap: 4px;
+  overflow-x: auto;
 }
 
 .admin-tab {
   flex: 1;
   text-align: center;
-  padding: 12px;
+  padding: 12px 8px;
   font-weight: 600;
   cursor: pointer;
+  border: none;
   border-bottom: 3px solid transparent;
-  color: var(--text-muted);
+  color: var(--color-text-secondary);
+  background: none;
   transition: var(--transition);
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 .admin-tab.active {
   border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* Spin animation */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loader-spinner {
+  animation: spin 1s linear infinite;
   color: var(--color-primary);
 }
